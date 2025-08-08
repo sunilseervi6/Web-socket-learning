@@ -10,7 +10,9 @@ const io = new Server(server);
 
 //socket.io
 io.on('connection', (socket)=>{
-    console.log("A user connected", socket.id); 
+    socket.on("user-message", (message) => {
+        io.emit('message', message);
+    });
 })
 
 app.use(express.static(path.resolve("./public")));
